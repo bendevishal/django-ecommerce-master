@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main>
+    <div class="container">
+
+      <!--Navbar-->
+      <nav class="navbar navbar-expand-lg navbar-dark mdb-color lighten-3 mt-3 mb-5" style="background-color: #3f51b5;">
+        <!-- Navbar brand -->
+        <span class="navbar-brand font-weight-bold" style="color: #fff;">Categories:</span>
+
+        <!-- Collapse button -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#basicExampleNav"
+          aria-controls="basicExampleNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible content -->
+        <div class="collapse navbar-collapse" id="basicExampleNav">
+
+          <!-- Links -->
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <a class="nav-link text-white font-weight-medium" href="#" style="transition: color 0.3s;">
+                All <span class="sr-only">(current)</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white font-weight-medium" href="#" style="transition: color 0.3s;">Shirts</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white font-weight-medium" href="#" style="transition: color 0.3s;">Sport wears</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white font-weight-medium" href="#" style="transition: color 0.3s;">Outwears</a>
+            </li>
+          </ul>
+
+          <!-- Search form -->
+          <form class="form-inline my-2 my-lg-0">
+            <input class="form-control mr-sm-2 rounded-pill" type="search" placeholder="Search" aria-label="Search"
+              style="min-width: 180px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: box-shadow 0.3s;">
+          </form>
+        </div>
+      </nav>
+      <!--/.Navbar-->
+
+      <!--Section: Products v.3-->
+      <section class="text-center mb-4">
+
+        <div class="row wow fadeIn" style="animation-duration: 1s;">
+
+          {% for item in object_list %}
+          <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card shadow-sm border-0 rounded-lg product-card" style="transition: transform 0.3s ease;">
+              <div class="view overlay">
+                <img src="https://mdbootstrap.com/img/Photos/Horizontal/E-commerce/Vertical/12.jpg"
+                  class="card-img-top img-fluid" alt="Product image">
+
+                <a href="{{ item.get_absolute_url }}">
+                  <div class="mask rgba-white-slight"></div>
+                </a>
+              </div>
+
+              <div class="card-body text-center">
+                <a href="#" class="grey-text text-uppercase font-weight-bold" style="font-size: 0.85rem;">
+                  <h6>{{ item.get_category_display }}</h6>
+                </a>
+                <h5 class="mb-2">
+                  <strong>
+                    <a href="{{ item.get_absolute_url }}" class="dark-grey-text text-truncate d-block" style="font-size: 1.1rem;">
+                      {{ item.title }}
+                      <span class="badge badge-pill {{ item.get_label_display }}-color ml-1">NEW</span>
+                    </a>
+                  </strong>
+                </h5>
+
+                <h4 class="font-weight-bold blue-text" style="font-size: 1.3rem;">
+                  <strong>$ 
+                    {% if item.discount_price %}
+                      {{ item.discount_price }}
+                    {% else %}
+                      {{ item.price }}
+                    {% endif %}
+                  </strong>
+                </h4>
+              </div>
+
+            </div>
+
+          </div>
+          {% endfor %}
+        </div>
+
+      </section>
+      <!--Section: Products v.3-->
+
+      <!--Pagination-->
+
+      {% if is_paginated %}
+      <nav class="d-flex justify-content-center wow fadeIn" style="animation-duration: 1s;">
+        <ul class="pagination pg-blue">
+
+          {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous" style="transition: background-color 0.3s;">
+              <span aria-hidden="true">&laquo;</span>
+              <span class="sr-only">Previous</span>
+            </a>
+          </li>
+          {% endif %}
+
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ page_obj.number }}" style="background-color: #3f51b5; color: white;">
+              {{ page_obj.number }}
+              <span class="sr-only">(current)</span>
+            </a>
+          </li>
+
+          {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next" style="transition: background-color 0.3s;">
+              <span aria-hidden="true">&raquo;</span>
+              <span class="sr-only">Next</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+
+    </div>
+  </main>
+
+  <style>
+    /* Hover effect for nav links */
+    .navbar-nav .nav-link:hover {
+      color: #f60d24ff !important; /* bright yellow on hover */
+    }
+
+    /* Card hover zoom effect */
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Pagination hover */
+    .pagination .page-link:hover {
+      background-color: #303f9f;
+      color: #fff;
+    }
+  </style>
+
+  <script>
+    // Optional: Smooth collapse toggling for navbar - Bootstrap 4 already does this, so this is extra
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggler = document.querySelector('.navbar-toggler');
+      const collapse = document.querySelector('#basicExampleNav');
+
+      toggler.addEventListener('click', () => {
+        collapse.classList.toggle('show');
+      });
+    });
+  </script>
+{% endblock content %}
